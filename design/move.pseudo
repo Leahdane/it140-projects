@@ -23,3 +23,39 @@
 
 # TODO 6: Show how movement fits into repeated gameplay.
 # The final game continues accepting commands until a required ending occurs.
+# Haunted Mansion - Move Between Rooms
+
+SET current_room to Entrance Hall
+SET inventory to empty list
+SET game_over to FALSE
+
+WHILE game_over is FALSE
+OUTPUT current_room
+OUTPUT "Enter a command: go north, south, east, west, or get item."
+INPUT command
+
+IF command is a movement command
+SET direction to requested direction
+
+IF direction is a valid exit from current_room
+SET current_room to connected room
+OUTPUT "You have entered " + current_room
+ELSE
+OUTPUT "Invalid direction. Try again."
+END IF
+
+ELSE IF command is a get item command
+PROCESS item collection
+ELSE
+OUTPUT "Invalid command. Try again."
+END IF
+
+IF current_room is Attic
+IF all six items are collected
+OUTPUT "Congratulations! You win!"
+ELSE
+OUTPUT "Game over! You lose."
+END IF
+SET game_over to TRUE
+END IF
+END WHILE
