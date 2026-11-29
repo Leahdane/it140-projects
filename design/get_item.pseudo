@@ -25,6 +25,20 @@ START get_item
 
     # TODO 6: Show how the process returns to or continues the larger gameplay
     # loop after the command is handled.
+      SET room_item to item in current_room
+OUTPUT "Enter the item you want to collect:"
+INPUT requested_item
+
+IF room_item exists AND requested_item matches room_item
+ADD room_item to inventory
+REMOVE room_item from current_room
+OUTPUT "You collected " + requested_item
+OUTPUT inventory
+ELSE
+OUTPUT "That item is not available in this room."
+END IF
+
+RETURN to main gameplay loop
 
 END get_item
 
